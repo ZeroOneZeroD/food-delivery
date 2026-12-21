@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { openDb, seedIfEmpty, hashPassword, verifyPassword } from './db.js';
 
 const JWT_SECRET = process.env.JWT_SECRET || 'dev-secret-change-me';
+if (process.env.NODE_ENV === 'production' && !process.env.JWT_SECRET) {
+  throw new Error('JWT_SECRET must be set in production');
+}
 const DELIVERY_FEE_CENTS = 15000;
 const PORT = process.env.PORT || 4000;
 
