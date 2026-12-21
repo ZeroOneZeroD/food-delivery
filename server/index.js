@@ -357,6 +357,6 @@ export function createApp(db) {
 const isMain = process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url);
 if (isMain) {
   const db = openDb();
-  if (seedIfEmpty(db)) console.log('Seeded demo data');
+    if (process.env.NODE_ENV !== 'production' && seedIfEmpty(db)) console.log('Seeded demo data');
   createApp(db).listen(PORT, () => console.log(`API listening on http://localhost:${PORT}`));
 }
