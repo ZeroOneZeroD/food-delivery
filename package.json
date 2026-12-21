@@ -1,0 +1,16 @@
+{
+  "name": "chakula-food-delivery",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Food delivery platform prototype: customer, restaurant, rider and admin",
+  "engines": { "node": ">=22.5" },
+  "scripts": {
+    "install:all": "npm install && npm install --prefix server && npm install --prefix client",
+    "dev": "concurrently -n api,web -c blue,yellow \"npm start --prefix server\" \"npm run dev --prefix client\"",
+    "build": "npm run build --prefix client",
+    "test": "npm test --prefix server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.0.0"
+  }
+}
